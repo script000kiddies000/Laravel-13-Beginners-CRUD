@@ -16,6 +16,15 @@
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
                 </flux:sidebar.group>
+
+                <flux:sidebar.group :heading="__('Blog')" class="grid">
+                    <flux:sidebar.item icon="folder" :href="route('categories.index')" :current="request()->routeIs('categories.*')">
+                        {{ __('Categories') }}
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="document-text" :href="route('posts.index')" :current="request()->routeIs('posts.*')">
+                        {{ __('Posts') }}
+                    </flux:sidebar.item>
+                </flux:sidebar.group>
             </flux:sidebar.nav>
 
             <flux:spacer />
