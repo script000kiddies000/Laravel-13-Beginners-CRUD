@@ -1,11 +1,11 @@
 [phases.setup]
-nixPkgs = ["php83", "php83Packages.composer", "nginx", "nodejs"]
+nixPkgs = ["php84", "php84Packages.composer", "nginx", "nodejs_20"]
 
 [phases.build]
 cmds = [
     "mkdir -p /var/log/nginx /var/cache/nginx",
-    "composer install --no-dev --optimize-autoloader",
-    "npm install && npm run build",
+    "composer install --no-dev --optimize-autoloader --ignore-platform-reqs",
+    "npm install --force && npm run build",
     "chmod -R 777 storage bootstrap/cache"
 ]
 
